@@ -6,12 +6,13 @@
 #    By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/04/27 22:30:15 by ocviller          #+#    #+#              #
-#    Updated: 2025/05/05 21:56:00 by ocviller         ###   ########.fr        #
+#    Updated: 2025/07/29 18:06:50 by ocviller         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libft.a
 
+# Sources libft de base
 SRC = ft_atoi.c ft_strncmp.c ft_strrchr.c ft_calloc.c ft_memchr.c ft_memcmp.c \
 		ft_strnstr.c ft_strjoin.c ft_putchar_fd.c ft_strtrim.c ft_strlen.c \
 		ft_substr.c ft_strdup.c ft_itoa.c ft_putstr_fd.c ft_putendl_fd.c \
@@ -20,43 +21,47 @@ SRC = ft_atoi.c ft_strncmp.c ft_strrchr.c ft_calloc.c ft_memchr.c ft_memcmp.c \
 		ft_memmove.c ft_strlcpy.c ft_strlcat.c ft_toupper.c ft_tolower.c ft_strchr.c \
 		ft_split.c
 
-OBJ = ft_atoi.o ft_strncmp.o ft_strrchr.o ft_calloc.o ft_memchr.o ft_memcmp.o \
-		ft_strnstr.o ft_strjoin.o ft_putchar_fd.o ft_strtrim.o ft_strlen.o \
-		ft_substr.o ft_strdup.o ft_itoa.o ft_putstr_fd.o ft_putendl_fd.o \
-		ft_putnbr_fd.o ft_strmapi.o ft_striteri.o ft_isalpha.o ft_isdigit.o \
-		ft_isalnum.o ft_isascii.o ft_isprint.o ft_memset.o ft_bzero.o ft_memcpy.o \
-		ft_memmove.o ft_strlcpy.o ft_strlcat.o ft_toupper.o ft_tolower.o ft_strchr.o \
-		ft_split.o
-		
+# Sources bonus libft
 SRC_BONUS = ft_lstnew.c ft_lstadd_front.c ft_lstsize.c ft_lstlast.c ft_lstadd_back.c \
 			ft_lstdelone.c ft_lstclear.c ft_lstiter.c ft_lstmap.c
 
-OBJ_BONUS = ft_lstnew.o ft_lstadd_front.o ft_lstsize.o ft_lstlast.o ft_lstadd_back.o \
-			ft_lstdelone.o ft_lstclear.o ft_lstiter.o ft_lstmap.o
+# Sources ft_printf
+SRC_PRINTF = ft_printf/ft_printf.c ft_printf/ft_printchar.c ft_printf/ft_printnb.c \
+			ft_printf/ft_printstr.c ft_printf/ft_printuns.c ft_printf/ft_printhex.c \
+			ft_printf/ft_printmem.c
+
+# Sources get_next_line
+SRC_GNL = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
+
+# Objets correspondants
+OBJ = $(SRC:.c=.o)
+OBJ_BONUS = $(SRC_BONUS:.c=.o)
+OBJ_PRINTF = $(SRC_PRINTF:.c=.o)
+OBJ_GNL = $(SRC_GNL:.c=.o)
+
+# Tous les objets
+ALL_OBJ = $(OBJ) $(OBJ_PRINTF) $(OBJ_GNL)
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I. -Ift_printf -Iget_next_line
 
 RM = rm -f
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	@ar rcs $(NAME) $(OBJ)
-	@echo "$(NAME) created!"
+$(NAME): $(ALL_OBJ)
+	@ar rcs $(NAME) $(ALL_OBJ)
+	@echo "$(NAME) created with ft_printf and get_next_line!"
 
-$(OBJ): $(SRC)
-	@$(CC) $(CFLAGS) -c $(SRC)
+%.o: %.c
+	@$(CC) $(CFLAGS) -c $< -o $@
 
-bonus : $(OBJ_BONUS)
-	@ar rcs $(NAME) $(OBJ_BONUS)
-	@echo "$(NAME) with bonus created!"
-
-$(OBJ_BONUS) : $(SRC_BONUS)
-	@$(CC) $(CFLAGS) -c $(SRC_BONUS)
+bonus: $(ALL_OBJ) $(OBJ_BONUS)
+	@ar rcs $(NAME) $(ALL_OBJ) $(OBJ_BONUS)
+	@echo "$(NAME) with bonus, ft_printf and get_next_line created!"
 
 clean:
-	@$(RM) $(OBJ) $(OBJ_BONUS)
+	@$(RM) $(OBJ) $(OBJ_BONUS) $(OBJ_PRINTF) $(OBJ_GNL)
 	@echo "Objects removed."
 
 fclean: clean
@@ -65,4 +70,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus
