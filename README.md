@@ -83,7 +83,7 @@ Ce dépôt contient la libft originale, enrichie au fil du cursus à 42 avec des
 
 -------------------------------------------------------------------------------------------------------------------------------------------
 
-# Libft - 42
+# Libft - 42 | [ENGLISH VERSION]
 
 ## 📚 Description
 
